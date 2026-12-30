@@ -1,0 +1,22 @@
+name: Published feature
+# Builds a dev container with the feature as it is in the registry, for a release and once a month.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 3 * *"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p work/.devcontainer && cd work
+          cat > .devcontainer/devcontainer.json <<'END'
+          {
+            "image": "mcr.microsoft.com/devcontainers/base:debian",
+            "features": { "registry.gitlab.com/automatio-ai/cli/features/automatio:1": {} }
+          }
+          END
+          npx --yes @devcontainers/cli@0.93.0 up --workspace-folder .
+          npx --yes @devcontainers/cli@0.93.0 exec --workspace-folder . automatio --version
