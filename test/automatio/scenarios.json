@@ -1,0 +1,10 @@
+{
+  "version_1_0_0": {
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "features": { "automatio": { "version": "1.0.0" } }
+  },
+  "bare_debian": {
+    "image": "debian:stable-slim",
+    "features": { "automatio": {} }
+  }
+}

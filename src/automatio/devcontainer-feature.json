@@ -1,0 +1,18 @@
+{
+  "id": "automatio",
+  "version": "1.0.0",
+  "name": "Automatio CLI",
+  "description": "Installs the automatio command: give a task to an Automatio AI agent from the terminal, search the web, read a page, take a screenshot.",
+  "documentationURL": "https://github.com/automatio-co/devcontainer-features/tree/main/src/automatio",
+  "licenseURL": "https://github.com/automatio-co/devcontainer-features/blob/main/LICENSE",
+  "keywords": ["automatio", "ai", "agent", "cli"],
+  "options": {
+    "version": {
+      "type": "string",
+      "proposals": ["latest", "1.1.0"],
+      "default": "latest",
+      "description": "Version of the automatio command, for example 1.1.0."
+    }
+  },
+  "installsAfter": ["ghcr.io/devcontainers/features/common-utils"]
+}
